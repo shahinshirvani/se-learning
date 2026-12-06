@@ -28,19 +28,36 @@ for ch in "cat":
     
     
     
+   # succeeds on the 4th try   
+
+
+print('------') 
+
 def fake_api_call(attempt):
-    return attempt >= 4     # succeeds on the 4th try    
-    
+    return attempt >= 7   # succeeds on the 4th try 
+wait = 1
 attempt = 1
+success = False
 while attempt <= 5:
-    print(f"waiting {attempt*2} s")
     if fake_api_call(attempt):
         print(f"succeeded after {attempt} attempts")
+        success = True
         break
-    attempt += 1
+    if attempt<5:
+        print(f"waiting {wait} s")
+        wait *= 2
+    attempt +=1
+    
+if not success:
     print("gave up after 5 attempts")    
     
+        
     
+   
+
+  
+    
+print('-------')
 
 def paginations(total_items):
     if total_items == 0: print('There is nothing to show')
@@ -53,15 +70,15 @@ def paginations(total_items):
             i+= 1
             print(f"Page {page}: items: {((page-1)*page_size)+1}-{page*page_size}")
         elif i == total_items:
-            print(f"Page {page}: items: {((page-1)*page_size)+1}-{i}")
+            print(f"Page {page+1}: items: {((page)*page_size)+1}-{i}")
             break
         else:
             i+= 1
             continue
                  
 paginations(237)
-paginations(240)
-paginations(0)
+# paginations(240)
+# paginations(0)
     
     
 attempt = 1
