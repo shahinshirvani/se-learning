@@ -6,11 +6,12 @@ def get_status(check):
     return "delivered"
 check = 1
 while check <= 6:
-    print(f'check {check}: {get_status(check)}')
+    newStatus = get_status(check)
+    print(f'check {check}: {newStatus}')
     check+=1
-    if get_status(check) == 'delivered':
+    if newStatus == 'delivered':
         print(f'delivered after {check} checks')
-        break
+    break
 if get_status(check) != "delivered":
     print('print("order not delivered after 6 checks")')
     
@@ -22,5 +23,6 @@ while check <= 6:
     if status == "delivered":
         print(f"delivered after {check} checks")
     break
+    
 if get_status(check) != "delivered":
     print("order not delivered after 6 checks")
