@@ -15,5 +15,6 @@ while check <= 6:
     check+=1
     if check > 6 and newStatus != 'delivered':
         print('order not delivered after 6 checks')
+        break
     print(f'next check in {wait} s')
     if wait< 8: wait += 3
