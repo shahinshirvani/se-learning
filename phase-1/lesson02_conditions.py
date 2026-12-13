@@ -19,8 +19,8 @@ def shipping_calculation(subtotal, is_vip):
 
 subtotalList = [500_000,500_000,150000,150000,0,0,-1,-1,149999,149999,499999,499999]
 isVipList = [True,False,True,False,True,False,True,False,False,True,True,False]
-for i in range(len(subtotalList)):
-    shipping_calculation(subtotalList[i],isVipList[i])
+for i, subtotal in enumerate(subtotalList):
+    shipping_calculation(subtotal,isVipList[i])
 # predict shipping with subtotal 150000 and is_vip true is 10000
 # predict shipping with subtotal 149999 and is_vip true is 17500
 # predict shipping with subtotal -1 and is_vip true is None
