@@ -12,7 +12,7 @@ for n in nums:
         nums.remove(n)
 print(nums)
 # what do you think this prints? Predict before running.
-#[1,3] items get skiped by doing this
+#[4,8] items get skiped by doing this. the list will start by 4 at index 0 but the loop is in index 1 so it start with 6 and it skipped 4
 
 a = [1, 2, 3]
 b = a            # NOT a copy: both names point to the same list
@@ -21,8 +21,21 @@ print(a)         # [1, 2, 3, 4]
 # my predict: [1,2,3,4] because b is not a copy of a and both pointed to one list which make bugs
 
 
-# statuses = ["preparing", "on_the_way", "delivered", "preparing", "cancelled", "delivered", "delivered"]
-# for i in statuses:
+statuses = ["preparing", "on_the_way", "delivered", "preparing", "cancelled", "delivered", "delivered"]
+unique_status = []
+delivered_count = 0
+cancel_flag = False
+for i, status in enumerate(statuses):
+    if status == 'delivered':
+        delivered_count += 1
+    if status not in unique_status:
+        unique_status.append(status)
+    if status == 'cancelled':
+        print(f'The first index of cancel is {i}')
+        cancel_flag = True
+if cancel_flag == False:
+    print('no cancelled orders')
+    
     
 print('---')
 prices = [45000, 120000, 30000, 15000]
@@ -30,9 +43,9 @@ quantities = [2, 1, 0, 3]
 names = ["milk", "rice", "tea", "salt"]
 total = 0
 zero_quantities_product =[]
-for i, names in enumerate(names):
+for i, name in enumerate(names):
     if quantities[i]==0:
-        zero_quantities_product.append(names[i])
+        zero_quantities_product.append(name)
     total += prices[i]*quantities[i]
 print(total)
 print(zero_quantities_product)
