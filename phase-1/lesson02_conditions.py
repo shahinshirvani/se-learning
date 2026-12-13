@@ -17,10 +17,10 @@ def shipping_calculation(subtotal, is_vip):
         shipping_fee = shipping_fee // 2
     print(f"Subtotal: {subtotal} | VIP: {is_vip} | Shipping: {shipping_fee}")
 
-subtotalList = [500_000,500_000,150000,150000,0,0,-1,-1,149999,149999,499999,499999]
-isVipList = [True,False,True,False,True,False,True,False,False,True,True,False]
-for i, subtotal in enumerate(subtotalList):
-    shipping_calculation(subtotal,isVipList[i])
+subtotals = [500_000,500_000,150000,150000,0,0,-1,-1,149999,149999,499999,499999]
+vip_flags = [True,False,True,False,True,False,True,False,False,True,True,False]
+for i, subtotal in enumerate(subtotals):
+    shipping_calculation(subtotal,vip_flags[i])
 # predict shipping with subtotal 150000 and is_vip true is 10000
 # predict shipping with subtotal 149999 and is_vip true is 17500
 # predict shipping with subtotal -1 and is_vip true is None

@@ -3,16 +3,16 @@ print(nums[-2]) #40
 print(nums[1:4]) #[20,30,40]
 print(nums[3:]) #[40,50]
 print(len(nums[1:4])) #3
-# print(nums[5])   # error index of range
+# print(nums[5])   # IndexError: list index out of range
 # predict the error type and message, then comment this line out
 
-
-nums = [1, 2, 3, 4]
+nums = [2, 4, 6, 8]
 for n in nums:
     if n % 2 == 0:
         nums.remove(n)
-print(nums)    # what do you think this prints? Predict before running.
-#[1,3] it changed the original list, and if want to use it again it makes bug if we need the original list
+print(nums)
+# what do you think this prints? Predict before running.
+#[1,3] items get skiped by doing this
 
 a = [1, 2, 3]
 b = a            # NOT a copy: both names point to the same list
@@ -30,7 +30,7 @@ quantities = [2, 1, 0, 3]
 names = ["milk", "rice", "tea", "salt"]
 total = 0
 zero_quantities_product =[]
-for i in range(len(names)):
+for i, names in enumerate(names):
     if quantities[i]==0:
         zero_quantities_product.append(names[i])
     total += prices[i]*quantities[i]
