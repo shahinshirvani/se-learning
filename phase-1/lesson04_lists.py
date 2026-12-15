@@ -24,18 +24,20 @@ print(a)         # [1, 2, 3, 4]
 statuses = ["preparing", "on_the_way", "delivered", "preparing", "cancelled", "delivered", "delivered"]
 unique_status = []
 delivered_count = 0
-cancel_flag = False
+first_cancelled = None
 for i, status in enumerate(statuses):
     if status == 'delivered':
         delivered_count += 1
     if status not in unique_status:
         unique_status.append(status)
-    if status == 'cancelled':
+    if status == 'cancelled' and first_cancelled == None:
         print(f'The first index of cancel is {i}')
-        cancel_flag = True
-if cancel_flag == False:
+        first_cancelled = True
+if first_cancelled == None:
     print('no cancelled orders')
     
+print(f'Delivered Count is {delivered_count}') # 3
+print(f'unique status is: {unique_status}') # "preparing", "on_the_way", "delivered", "cancelled"
     
 print('---')
 prices = [45000, 120000, 30000, 15000]
