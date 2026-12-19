@@ -27,10 +27,10 @@ for subtotal, is_vip in zip(subtotals,vip_flags):
 # predict shipping with subtotals 0 and vip_flags true is None
 
 
-subtotals = 600000
-if subtotals >= 500000:
+subtotal = 600000
+if subtotal >= 500000:
     shipping = 0
-elif subtotals >= 150000:
+elif subtotal >= 150000:
     shipping = 20000
 else:
     shipping = 35000

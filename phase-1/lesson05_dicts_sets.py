@@ -58,6 +58,16 @@ list_b = [205, 412, 310]
 cart_A = set(list_a)
 cart_B = set(list_b)
 
+print(cart_A) # {205, 101, 310}
 print(cart_A & cart_B) # {205, 310}
 print(cart_A | cart_B) # {101, 310, 412, 205}
 print(cart_A - cart_B) # {101}
+
+# Edge case: cart B is empty
+list_b = []
+cart_B = set(list_b)
+
+print(cart_A)          # Expected: {205, 101, 310}
+print(cart_A & cart_B) # Expected: set()
+print(cart_A | cart_B) # Expected: {205, 101, 310}
+print(cart_A - cart_B) # Expected: {101, 205, 310}
