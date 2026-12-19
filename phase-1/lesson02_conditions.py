@@ -4,23 +4,23 @@ print(not (3 > 2 and 2 > 5)) # Predict: True
 print(bool(0), bool(""), bool("False"), bool([])) # False, False, True, False
 print(10 > 5 > 2) # Predict: True
 
-def shipping_calculation(subtotals, vip_flags):
-    if subtotals >= 500000:
+def shipping_calculation(subtotal, is_vip):
+    if subtotal >= 500000:
         shipping_fee = 0
-    elif subtotals >= 150000:
+    elif subtotal >= 150000:
         shipping_fee = 20000
-    elif  150000 > subtotals > 0:
+    elif  150000 > subtotal > 0:
         shipping_fee = 35000
     else:
         shipping_fee = None
-    if shipping_fee and vip_flags:
+    if shipping_fee and is_vip:
         shipping_fee = shipping_fee // 2
-    print(f"subtotals: {subtotals} | VIP: {vip_flags} | Shipping: {shipping_fee}")
+    print(f"subtotal: {subtotal} | VIP: {is_vip} | Shipping: {shipping_fee}")
 
 subtotals = [500_000,500_000,150000,150000,0,0,-1,-1,149999,149999,499999,499999]
 vip_flags = [True,False,True,False,True,False,True,False,False,True,True,False]
-for subtotals, vip_flags in zip(subtotals,vip_flags):
-    shipping_calculation(subtotals,vip_flags)
+for subtotal, is_vip in zip(subtotals,vip_flags):
+    shipping_calculation(subtotal,is_vip)
 # predict shipping with subtotals 150000 and vip_flags true is 10000
 # predict shipping with subtotals 149999 and vip_flags true is 17500
 # predict shipping with subtotals -1 and vip_flags true is None
