@@ -3,10 +3,23 @@ print(prices.get("tea")) # None
 print(prices.get("tea", 0)) # 0
 print("45000" in prices) # False
 print({1, 2, 2, 3}) # {1,2,3}
-print(len(set("banana"))) # <class 'dict'>
-print(type({})) # Set
+print(len(set("banana"))) # 3 because b a n and removed duplicated
+print(type({})) # <class 'dict'> because this is sign of dict
 # print(prices["tea"])   KeyError: 'tea'
 
+statuses = ["preparing", "on_the_way", "delivered", "preparing", "cancelled", "delivered", "delivered"]
+# Expected: {'preparing': 2, 'on_the_way': 1, 'delivered': 3, 'cancelled': 1}
+status_counts = {}
+for status in statuses:
+    status_counts[status] = status_counts.get(status, 0) + 1
+print(status_counts)
+
+statuses = []
+# Expected: {}
+status_counts = {}
+for status in statuses:
+    status_counts[status] = status_counts.get(status, 0) + 1
+print(status_counts)
 
 orders = [
     {"id": 7781, "shop_id": 1, "total": 95000},
@@ -16,13 +29,16 @@ orders = [
 
 
 
-order_by_id = {order["id"]: order for order in orders}
-print(order_by_id[7782]['total'])
+# order_by_id = {order["id"]: order for order in orders}
+order_by_id = {}
+for order in orders:
+    order_by_id[order['id']] = order
+print(order_by_id[7782]['total']) # Expected: 120000
 order_id_9999 = order_by_id.get(9999)
 if order_id_9999 is not None:
     print(order_id_9999['total'])
 else:
-    print('order 9999 not found')
+    print('order 9999 not found') # Expected: order 9999 not found
     
 total_by_shop = {}
 for order in order_by_id:
@@ -34,11 +50,14 @@ for order in order_by_id:
         total_by_shop[shop_id] = total
         
         
-print(total_by_shop)
+print(total_by_shop) # Expected: {1: 125000, 2: 120000}
 
-cart_A = {101, 205, 310, 101}
-cart_B = {205, 412, 310}
+list_a = [101, 205, 310, 101]
+list_b = [205, 412, 310]
 
-print(cart_A & cart_B)
-print(cart_A | cart_B)
-print(cart_A - cart_B)
+cart_A = set(list_a)
+cart_B = set(list_b)
+
+print(cart_A & cart_B) # {205, 310}
+print(cart_A | cart_B) # {101, 310, 412, 205}
+print(cart_A - cart_B) # {101}
